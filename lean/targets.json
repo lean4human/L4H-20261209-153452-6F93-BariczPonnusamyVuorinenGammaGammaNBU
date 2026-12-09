@@ -24,6 +24,30 @@
           "value": "该不等式比较新部件在一段时间内的存活概率，与已存活至给定年龄的部件继续存活同样长时间的条件概率。可靠性理论用新优于旧性质研究更换策略。"
         }
       },
+      "review": {
+        "boundary_cases": "The source uses strictly positive parameters and times. Equal shapes give order zero and equal times are allowed. The removed singleton in each set integral has measure zero.",
+        "correspondence": {
+          "conclusion": "For each positive parameter triple and positive time pair, the target asserts the survival at the sum is at most the product of the two individual survival values.",
+          "correspondence": "The numerator, denominator, real exponents, Bessel order and Bessel argument agree with the §4 density. Its tail integral agrees with the complementary CDF used in §5.",
+          "definitions": "Equation (3) on p. 2 supplies Kν. Section 4 gives the normalized density on p. 10 and the CDF on p. 11. Section 5 uses the complement of that CDF as the survival function.",
+          "hypotheses": "The two shapes a and b and the mean α are arbitrary positive reals. The same distribution is used at both arbitrary positive times and at their sum.",
+          "reviewer": "site-review-AhMkMZ4mcNzd38mJarnHUZSiL3_maigPVmv7K-FgIMQ",
+          "scope": "The proposition captures the affirmative assertion in Question 8. The three authors pose it as an open question in the cited version. The later negation is attributed to the fixed TrureTuring declaration.",
+          "source_statement": "Question 8 on p. 13 asks whether the gamma-gamma distribution satisfies NBU. The paragraph immediately above supplies the inequality for all positive pairs of times."
+        },
+        "dependencies": "The correspondence uses equation (3), the §4 normalized density and CDF and the §5 complementary CDF definition. The target uses the associated real functions and integrals from Mathlib.",
+        "domains": "The Bessel order is real, its argument is positive, and the density is used on positive real arguments. The shapes, mean and both times are quantified over positive reals.",
+        "evidence": {
+          "audit_sha256": "8799f60306a02e21343ab2af7c679ae4ff90630b1399d6fce774cea1294db07d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75811b79f3ebc71d6bbe5bd1a678e607b6c429f0567ef18def057d04bb5a8b00"
+        },
+        "nonvacuity": "All hypotheses are realized at a = b = α = 1 and u₁ = u₂ = 1/2. The fixed refutation uses this same positive-domain instance.",
+        "preparer": "site-publication-8dca9f7575f30cd24d9a75a4c06432f2d95ed9b1",
+        "reviewer": "site-review-AhMkMZ4mcNzd38mJarnHUZSiL3_maigPVmv7K-FgIMQ",
+        "source_sha256": "99e5b2bae026e3d7ce8d404720ac3cead0736692721240f09849d39e9fc68023",
+        "target_digest": "73de37e1702e23a07b42581526f1a54aa846f1ffa53794b80a4eec7def6d6ad6"
+      },
       "source": {
         "authors": [
           "Árpád Baricz",
@@ -36,7 +60,7 @@
         "revision": "8dca9f7575f30cd24d9a75a4c06432f2d95ed9b1",
         "sha256": "99e5b2bae026e3d7ce8d404720ac3cead0736692721240f09849d39e9fc68023"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73de37e1702e23a07b42581526f1a54aa846f1ffa53794b80a4eec7def6d6ad6"
     }
   }
