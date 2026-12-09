@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a = b the Bessel order is zero and the integral formula applies directly. Omitting the single endpoint t = 0 preserves the Lebesgue integral.",
+      "clause": "bessel-k",
+      "conclusion": "The integral gives the modified Bessel function of the second kind at precisely the order and argument used in the paper’s density.",
+      "definitions": "The local integral uses exp (−z cosh t) times cosh (νt), integrated over the positive real axis, as in equation (3).",
+      "dependencies": "The target uses Mathlib real exp and cosh and a real Lebesgue set integral. Paper §2, p. 2, equation (3) supplies the representation.",
+      "hypotheses": "Positive a, b, α and positive density argument u ensure 2√(abu/α) is positive. Equation (3) permits a − b of either sign.",
+      "nonvacuity": "The admissible parameters a = b = α = u = 1 give K₀(2), an instance of equation (3) with positive argument.",
+      "quantifiers": "Equation (3) holds for every real order ν and every positive argument z. The Lean density calls this function with order a − b.",
+      "scope_and_credit": "Equation (3) in the cited paper records the standard Bessel representation and credits reference [41, p. 181]. It supplies the function used in Question 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal positive shapes are allowed. Positive shapes, mean and u keep the power bases positive and the gamma factors nonzero.",
+      "clause": "gamma-gamma-density",
+      "conclusion": "The root input abu/α is algebraically equal to (ab/α)u. The same coefficient and Bessel factor therefore define the §4 density at each positive u.",
+      "definitions": "The factor 2(ab)^((a+b)/2)u^((a+b)/2−1), the denominator Γ(a)Γ(b)α^((a+b)/2), and the order a−b all match the printed display.",
+      "dependencies": "The expression uses the preceding integral for K, Mathlib’s real Gamma, real powers and square root. Each operation has the meaning used in the §4 formula on its domain.",
+      "hypotheses": "The frozen README assigns positive shapes a and b and positive mean α. The outer Lean binders impose these same three inequalities.",
+      "nonvacuity": "For a = b = α = 1 the displayed density becomes 2K₀(2√u) for positive u, an instance included by the frozen target.",
+      "quantifiers": "The density is parameterized by the entire positive real triple (a,b,α). Its argument is any positive real u as specified in §4.",
+      "scope_and_credit": "The §4 opening display defines the distribution used by Baricz, Ponnusamy and Vuorinen in Question 8 and cites reference [21] for the density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The absolutely continuous distribution assigns the point u mass zero, so the choice of an open lower endpoint in the tail integral preserves its value.",
+      "clause": "survival-function",
+      "conclusion": "Lean survival a b α u implements the probability of surviving past u, which is the complementary CDF appearing in the NBU definition.",
+      "definitions": "Combining the CDF integral from zero to u with total mass one gives the complementary CDF as the integral of the same density over (u,∞).",
+      "dependencies": "This identification uses the §4 density, the CDF integral on p. 11, and the identity between survival and one minus the CDF on p. 13.",
+      "hypotheses": "The three evaluation points are positive because each time is positive. Every point of Ioi u is therefore within the positive support of the density.",
+      "nonvacuity": "At a = b = α = 1 and time 1/2 the tail uses the density on a nonempty positive interval, and the source CDF takes values in (0,1).",
+      "quantifiers": "For each admissible parameter triple the survival integral is evaluated at both positive times and their positive sum.",
+      "scope_and_credit": "The authors define the gamma-gamma CDF in §4 and use its complement in §5. The frozen README writes the equivalent tail integral as S.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero times and zero shape or mean parameters are outside the stated domain. Equality of the times and equality in the asserted inequality remain allowed.",
+      "clause": "universal-nbu",
+      "conclusion": "The paper’s NBU definition places survival at the summed time on the left of a non-strict ≤ and the product of the two survival values on the right.",
+      "definitions": "Each survival term uses the same gamma-gamma density and parameters. The arguments are u₁ + u₂ on the left and u₁ and u₂ on the right.",
+      "dependencies": "The target depends on the §4 family and its complementary CDF. Section 5 states NBU directly as the survival inequality, so its expression is independent of any IFR hypothesis.",
+      "hypotheses": "All five source positivity requirements appear as strict inequalities in Lean. The source permits u₁ = u₂ and a = b.",
+      "nonvacuity": "The tuple a = b = α = 1 and u₁ = u₂ = 1/2 satisfies every hypothesis. The pinned TrureTuring result uses that tuple to refute the universally quantified inequality.",
+      "quantifiers": "The binder ranges over all positive a, b, α, followed by all positive u₁ and u₂ for the same distribution. Section 4 supplies the parameter domain and §5 supplies the time domain.",
+      "scope_and_credit": "Árpád Baricz, Saminathan Ponnusamy and Matti Vuorinen pose Question 8 in arXiv:1009.4814v2. The later pinned TrureTuring declaration supplies the refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75811b79f3ebc71d6bbe5bd1a678e607b6c429f0567ef18def057d04bb5a8b00",
+  "repository": "lean4human/L4H-20261209-153452-6F93-BariczPonnusamyVuorinenGammaGammaNBU",
+  "reviewer_operation": "site-review-AhMkMZ4mcNzd38mJarnHUZSiL3_maigPVmv7K-FgIMQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s identification of the Bessel function K, full gamma-gamma density, survival integral and universal question cover the dependencies and conclusion of Question 8. I checked equation (3) on p. 2, the density and parameters on p. 10, the CDF on p. 11 and the NBU definition and Question 8 on p. 13. Every strictly positive variable appears in Lean, and the non-strict inequality has the same sides. The final discussion on p. 13 gives sufficient conditions for a possible affirmative answer. The paper’s CDF log-concavity theorem concerns F, while Question 8 uses its complement. The question is credited to the three paper authors and its later refutation to the pinned TrureTuring declaration.",
+  "source_digest": "99e5b2bae026e3d7ce8d404720ac3cead0736692721240f09849d39e9fc68023",
+  "target_id": "proposition"
+}
