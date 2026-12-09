@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $\\Gamma$ is the gamma function and $K_\\nu$ is the modified Bessel function of the second kind.",
+      "id": "bessel-k",
+      "lean_fragment": "  let besselK (ν z : ℝ) : ℝ :=\n    ∫ t in Ioi 0, exp (-z * cosh t) * cosh (ν * t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three-parameter gamma-gamma distribution has density\n$$\nf_{a,b,\\alpha}(u)=\n\\frac{2(ab)^{(a+b)/2}u^{(a+b)/2-1}}{\\Gamma(a)\\Gamma(b)\\alpha^{(a+b)/2}}\nK_{a-b}\\!\\left(2\\sqrt{\\frac{ab}{\\alpha}u}\\right),\\qquad u>0.\n$$",
+      "id": "gamma-gamma-density",
+      "lean_fragment": "  let density (a b α u : ℝ) : ℝ :=\n    2 * (a * b) ^ ((a + b) / 2) * u ^ ((a + b) / 2 - 1) /\n      (Gamma a * Gamma b * α ^ ((a + b) / 2)) *\n        besselK (a - b) (2 * sqrt (a * b * u / α))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S_{a,b,\\alpha}(u)=\\int_u^\\infty f_{a,b,\\alpha}(t)\\,dt$ for its survival function.",
+      "id": "survival-function",
+      "lean_fragment": "  let survival (a b α u : ℝ) : ℝ :=\n    ∫ t in Ioi u, density a b α t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such distribution satisfy the new-is-better-than-used (NBU) property? Equivalently, for every $a,b,\\alpha>0$ and every $u_1,u_2>0$, does\n$$\nS_{a,b,\\alpha}(u_1+u_2)\\le S_{a,b,\\alpha}(u_1)S_{a,b,\\alpha}(u_2)\n$$\nhold?",
+      "id": "universal-nbu",
+      "lean_fragment": "  ∀ a b α : ℝ, 0 < a → 0 < b → 0 < α → ∀ u₁ u₂ : ℝ,\n    0 < u₁ → 0 < u₂ →\n    survival a b α (u₁ + u₂) ≤ survival a b α u₁ * survival a b α u₂",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8dca9f7575f30cd24d9a75a4c06432f2d95ed9b1",
+  "reading": {
+    "en": {
+      "contribution": "Question 8 asks whether every member of the positive three-parameter gamma-gamma family satisfies the NBU survival inequality for every pair of positive times.",
+      "credit": "Árpád Baricz, Saminathan Ponnusamy and Matti Vuorinen pose Question 8 in arXiv:1009.4814v2, §5, p. 13. The fixed TrureTuring result later refutes the universal assertion.",
+      "motivation": "For a unit that has survived to age u₂, the inequality compares its chance of surviving another u₁ with the survival probability of a new unit over u₁. This comparison is used in reliability and replacement policy.",
+      "statement": "The three-parameter gamma-gamma distribution has density\n$$\nf_{a,b,\\alpha}(u)=\n\\frac{2(ab)^{(a+b)/2}u^{(a+b)/2-1}}{\\Gamma(a)\\Gamma(b)\\alpha^{(a+b)/2}}\nK_{a-b}\\!\\left(2\\sqrt{\\frac{ab}{\\alpha}u}\\right),\\qquad u>0.\n$$\nHere $\\Gamma$ is the gamma function and $K_\\nu$ is the modified Bessel function of the second kind. Write $S_{a,b,\\alpha}(u)=\\int_u^\\infty f_{a,b,\\alpha}(t)\\,dt$ for its survival function.\n\nDoes every such distribution satisfy the new-is-better-than-used (NBU) property? Equivalently, for every $a,b,\\alpha>0$ and every $u_1,u_2>0$, does\n$$\nS_{a,b,\\alpha}(u_1+u_2)\\le S_{a,b,\\alpha}(u_1)S_{a,b,\\alpha}(u_2)\n$$\nhold?",
+      "title": "Baricz–Ponnusamy–Vuorinen Question 8 on the new-is-better-than-used property of the gamma-gamma distribution"
+    },
+    "zh": {
+      "contribution": "问题 8 询问：在两个形状参数和均值都为正的三参数伽马–伽马分布族中，每个分布是否对任意两个正时间都满足新优于旧的生存函数不等式。",
+      "credit": "Árpád Baricz、Saminathan Ponnusamy 与 Matti Vuorinen 在 arXiv:1009.4814v2 第 5 节第 13 页提出问题 8。TrureTuring 的固定声明给出该全称命题的否证。",
+      "motivation": "在可靠性分析中，这个不等式比较新部件在时长 u₁ 内的存活概率，与已存活到年龄 u₂ 的部件再存活 u₁ 的条件概率。",
+      "statement": "三参数伽马–伽马分布的概率密度为\n$$\nf_{a,b,\\alpha}(u)=\n\\frac{2(ab)^{(a+b)/2}u^{(a+b)/2-1}}{\\Gamma(a)\\Gamma(b)\\alpha^{(a+b)/2}}\nK_{a-b}\\!\\left(2\\sqrt{\\frac{ab}{\\alpha}u}\\right),\\qquad u>0.\n$$\n其中 $\\Gamma$ 为伽马函数，$K_\\nu$ 为第二类修正贝塞尔函数。记其生存函数为 $S_{a,b,\\alpha}(u)=\\int_u^\\infty f_{a,b,\\alpha}(t)\\,dt$。\n\n这个分布族中的每个分布都具有新优于旧（NBU）性质吗？等价地，对任意 $a,b,\\alpha>0$ 和任意 $u_1,u_2>0$，下式是否成立？\n$$\nS_{a,b,\\alpha}(u_1+u_2)\\le S_{a,b,\\alpha}(u_1)S_{a,b,\\alpha}(u_2)\n$$",
+      "title": "Baricz–Ponnusamy–Vuorinen 问题 8：伽马–伽马分布的新优于旧性质"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153452-6F93-BariczPonnusamyVuorinenGammaGammaNBU",
+  "review_scope": {
+    "boundary_cases": "The source uses strictly positive parameters and times. Equal shapes give order zero and equal times are allowed. The removed singleton in each set integral has measure zero.",
+    "correspondence": {
+      "conclusion": "For each positive parameter triple and positive time pair, the target asserts the survival at the sum is at most the product of the two individual survival values.",
+      "correspondence": "The numerator, denominator, real exponents, Bessel order and Bessel argument agree with the §4 density. Its tail integral agrees with the complementary CDF used in §5.",
+      "definitions": "Equation (3) on p. 2 supplies Kν. Section 4 gives the normalized density on p. 10 and the CDF on p. 11. Section 5 uses the complement of that CDF as the survival function.",
+      "hypotheses": "The two shapes a and b and the mean α are arbitrary positive reals. The same distribution is used at both arbitrary positive times and at their sum.",
+      "reviewer": "site-review-AhMkMZ4mcNzd38mJarnHUZSiL3_maigPVmv7K-FgIMQ",
+      "scope": "The proposition captures the affirmative assertion in Question 8. The three authors pose it as an open question in the cited version. The later negation is attributed to the fixed TrureTuring declaration.",
+      "source_statement": "Question 8 on p. 13 asks whether the gamma-gamma distribution satisfies NBU. The paragraph immediately above supplies the inequality for all positive pairs of times."
+    },
+    "dependencies": "The correspondence uses equation (3), the §4 normalized density and CDF and the §5 complementary CDF definition. The target uses the associated real functions and integrals from Mathlib.",
+    "domains": "The Bessel order is real, its argument is positive, and the density is used on positive real arguments. The shapes, mean and both times are quantified over positive reals.",
+    "nonvacuity": "All hypotheses are realized at a = b = α = 1 and u₁ = u₂ = 1/2. The fixed refutation uses this same positive-domain instance.",
+    "preparer": "site-publication-8dca9f7575f30cd24d9a75a4c06432f2d95ed9b1",
+    "reviewer": "site-review-AhMkMZ4mcNzd38mJarnHUZSiL3_maigPVmv7K-FgIMQ",
+    "source_sha256": "99e5b2bae026e3d7ce8d404720ac3cead0736692721240f09849d39e9fc68023",
+    "target_digest": "73de37e1702e23a07b42581526f1a54aa846f1ffa53794b80a4eec7def6d6ad6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Árpád Baricz",
+      "Saminathan Ponnusamy",
+      "Matti Vuorinen"
+    ],
+    "locator": "§5, printed p. 13, Question 8 and the preceding definition of NBU. The three-parameter density is in §4, printed p. 10.",
+    "path": "README.md",
+    "prior_credit": "Árpád Baricz, Saminathan Ponnusamy, and Matti Vuorinen pose the NBU question in §5. TrureTuring’s cited Lean declaration refutes the universal assertion.",
+    "revision": "8dca9f7575f30cd24d9a75a4c06432f2d95ed9b1",
+    "sha256": "99e5b2bae026e3d7ce8d404720ac3cead0736692721240f09849d39e9fc68023"
+  },
+  "source_digest": "99e5b2bae026e3d7ce8d404720ac3cead0736692721240f09849d39e9fc68023",
+  "sources": {
+    "README.md": {
+      "sha256": "99e5b2bae026e3d7ce8d404720ac3cead0736692721240f09849d39e9fc68023"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set Real\n\n/-- Question 8 of Baricz, Ponnusamy and Vuorinen. -/\ndef wishpool_target_prop : Prop :=\n  let besselK (ν z : ℝ) : ℝ :=\n    ∫ t in Ioi 0, exp (-z * cosh t) * cosh (ν * t)\n  let density (a b α u : ℝ) : ℝ :=\n    2 * (a * b) ^ ((a + b) / 2) * u ^ ((a + b) / 2 - 1) /\n      (Gamma a * Gamma b * α ^ ((a + b) / 2)) *\n        besselK (a - b) (2 * sqrt (a * b * u / α))\n  let survival (a b α u : ℝ) : ℝ :=\n    ∫ t in Ioi u, density a b α t\n  ∀ a b α : ℝ, 0 < a → 0 < b → 0 < α → ∀ u₁ u₂ : ℝ,\n    0 < u₁ → 0 < u₂ →\n    survival a b α (u₁ + u₂) ≤ survival a b α u₁ * survival a b α u₂\n",
+    "state": "preparing",
+    "target_digest": "73de37e1702e23a07b42581526f1a54aa846f1ffa53794b80a4eec7def6d6ad6"
+  },
+  "target_id": "proposition"
+}
