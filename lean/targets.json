@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153452-6F93-BariczPonnusamyVuorinenGammaGammaNBU",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The three-parameter gamma-gamma distribution has density\n$$\nf_{a,b,\\alpha}(u)=\n\\frac{2(ab)^{(a+b)/2}u^{(a+b)/2-1}}{\\Gamma(a)\\Gamma(b)\\alpha^{(a+b)/2}}\nK_{a-b}\\!\\left(2\\sqrt{\\frac{ab}{\\alpha}u}\\right),\\qquad u>0.\n$$\nHere $\\Gamma$ is the gamma function and $K_\\nu$ is the modified Bessel function of the second kind. Write $S_{a,b,\\alpha}(u)=\\int_u^\\infty f_{a,b,\\alpha}(t)\\,dt$ for its survival function.\n\nDoes every such distribution satisfy the new-is-better-than-used (NBU) property? Equivalently, for every $a,b,\\alpha>0$ and every $u_1,u_2>0$, does\n$$\nS_{a,b,\\alpha}(u_1+u_2)\\le S_{a,b,\\alpha}(u_1)S_{a,b,\\alpha}(u_2)\n$$\nhold?",
+          "title": "Baricz–Ponnusamy–Vuorinen Question 8 on the new-is-better-than-used property of the gamma-gamma distribution",
+          "value": "The inequality compares the chance of surviving an interval for a new unit with the chance of surviving the same interval for a unit that has already survived to a given age. The NBU property is used in reliability theory to study replacement policies."
+        },
+        "zh": {
+          "statement": "三参数伽马–伽马分布的概率密度为\n$$\nf_{a,b,\\alpha}(u)=\n\\frac{2(ab)^{(a+b)/2}u^{(a+b)/2-1}}{\\Gamma(a)\\Gamma(b)\\alpha^{(a+b)/2}}\nK_{a-b}\\!\\left(2\\sqrt{\\frac{ab}{\\alpha}u}\\right),\\qquad u>0.\n$$\n其中 $\\Gamma$ 为伽马函数，$K_\\nu$ 为第二类修正贝塞尔函数。记其生存函数为 $S_{a,b,\\alpha}(u)=\\int_u^\\infty f_{a,b,\\alpha}(t)\\,dt$。\n\n这个分布族中的每个分布都具有新优于旧（NBU）性质吗？等价地，对任意 $a,b,\\alpha>0$ 和任意 $u_1,u_2>0$，下式是否成立？\n$$\nS_{a,b,\\alpha}(u_1+u_2)\\le S_{a,b,\\alpha}(u_1)S_{a,b,\\alpha}(u_2)\n$$",
+          "title": "Baricz–Ponnusamy–Vuorinen 问题 8：伽马–伽马分布的新优于旧性质",
+          "value": "该不等式比较新部件在一段时间内的存活概率，与已存活至给定年龄的部件继续存活同样长时间的条件概率。可靠性理论用新优于旧性质研究更换策略。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Árpád Baricz",
+          "Saminathan Ponnusamy",
+          "Matti Vuorinen"
+        ],
+        "locator": "§5, printed p. 13, Question 8 and the preceding definition of NBU. The three-parameter density is in §4, printed p. 10.",
+        "path": "README.md",
+        "prior_credit": "Árpád Baricz, Saminathan Ponnusamy, and Matti Vuorinen pose the NBU question in §5. TrureTuring’s cited Lean declaration refutes the universal assertion.",
+        "revision": "8dca9f7575f30cd24d9a75a4c06432f2d95ed9b1",
+        "sha256": "99e5b2bae026e3d7ce8d404720ac3cead0736692721240f09849d39e9fc68023"
+      },
+      "state": "preparing",
+      "target_digest": "73de37e1702e23a07b42581526f1a54aa846f1ffa53794b80a4eec7def6d6ad6"
+    }
+  }
 }
